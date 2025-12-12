@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Team | Frontier Gaming Systems</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0f172a;
+            --primary-text: #1e293b;
+            --secondary-text: #64748b;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --light-bg: #f8fafc;
+
+            --teal: #14b8a6;
+            --teal-dark: #0d9488;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--primary-text);
+            line-height: 1.6;
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation - Matches v4 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-links a.active {
+            color: var(--teal);
+        }
+
+        .nav-cta {
+            background: var(--teal);
+            color: var(--white) !important;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--teal-dark) !important;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 140px 40px 60px;
+            text-align: center;
+            background: var(--light-bg);
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            letter-spacing: -0.03em;
+        }
+
+        .page-header .subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary-text);
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        /* Team Grid */
+        .team-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .team-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 35px;
+            transition: box-shadow 0.3s;
+        }
+
+        .team-card:hover {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .team-card-header {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .team-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            object-fit: cover;
+        }
+
+        .team-photo-placeholder {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .team-info h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .team-info .title {
+            font-size: 1rem;
+            color: var(--teal-dark);
+            font-weight: 500;
+        }
+
+        .team-bio {
+            color: var(--secondary-text);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .team-bio p {
+            margin-bottom: 12px;
+        }
+
+        .team-bio p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Single wide card for 5th member */
+        .team-card.wide {
+            grid-column: 1 / -1;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Credentials Tags */
+        .credentials {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+
+        .credential-tag {
+            background: var(--light-bg);
+            color: var(--secondary-text);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        /* CTA Section */
+        .team-cta {
+            padding: 100px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            color: var(--white);
+        }
+
+        .team-cta p {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--white);
+            color: var(--teal-dark);
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .cta-button:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            text-align: center;
+            background: var(--primary-dark);
+        }
+
+        footer p {
+            margin-top: 16px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .team-card.wide {
+                max-width: none;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .team-section {
+                padding: 60px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="v4-index.html" class="logo">
+                <img src="logo.png" alt="Frontier Gaming Systems">
+            </a>
+            <ul class="nav-links">
+                <li><a href="v4-product.html">Product</a></li>
+                <li><a href="v4-story.html">Our Story</a></li>
+                <li><a href="v4-team.html" class="active">Team</a></li>
+                <li><a href="v4-contact.html" class="nav-cta">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <h1>Our Team</h1>
+        <p class="subtitle">Built by operators. Backed by Silicon Valley. We're not outsiders guessing at your problems&mdash;we live them.</p>
+    </header>
+
+    <!-- Team Section -->
+    <main class="team-section">
+        <div class="team-grid">
+
+            <!-- Brandon Byrne -->
+            <div class="team-card">
+                <div class="team-card-header">
+                    <img src="BraNDON.jpg" alt="Brandon Byrne" class="team-photo">
+                    <div class="team-info">
+                        <h3>Brandon Byrne</h3>
+                        <p class="title">Chief Executive Officer</p>
+                    </div>
+                </div>
+                <div class="team-bio">
+                    <p>Brandon has spent over two decades building and scaling technology companies. As co-founder and CFO of Team Liquid&mdash;one of the world's premier esports organizations&mdash;he helped raise capital from investors including Magic Johnson, Ted Leonsis, and Peter Guber, and navigated the organization through its acquisition.</p>
+                    <p>Previously, he led multiple fundraising rounds at Curse, growing it from a small startup to an international operation before its acquisition by Twitch. Brandon went on to co-found and lead Opera Event as CEO, raising $8M to build technology serving over 18,000 content creators.</p>
+                </div>
+                <div class="credentials">
+                    <span class="credential-tag">Pepperdine University</span>
+                    <span class="credential-tag">TechCrunch Contributor</span>
+                    <span class="credential-tag">UC Santa Cruz Advisor</span>
+                </div>
+            </div>
+
+            <!-- Eddie Tsiao -->
+            <div class="team-card">
+                <div class="team-card-header">
+                    <div class="team-photo-placeholder">E</div>
+                    <div class="team-info">
+                        <h3>Eddie Tsiao</h3>
+                        <p class="title">Chief Technology Officer</p>
+                    </div>
+                </div>
+                <div class="team-bio">
+                    <p>Eddie brings 30 years of engineering leadership across security, networking, and cloud infrastructure. His career spans foundational roles at Bay Networks and Cisco Systems, through engineering management at PayPal, to VP of Engineering positions at Barracuda Networks, Zetta, Sift Security, and Corelight.</p>
+                    <p>Eddie has built and scaled engineering teams across cloud computing, distributed systems, and enterprise security&mdash;experience that now drives the technical architecture behind Frontier's unified bingo management platform.</p>
+                </div>
+                <div class="credentials">
+                    <span class="credential-tag">Cal Poly</span>
+                    <span class="credential-tag">Cisco</span>
+                    <span class="credential-tag">PayPal</span>
+                    <span class="credential-tag">Barracuda</span>
+                </div>
+            </div>
+
+            <!-- Dr. Russell Gavin -->
+            <div class="team-card">
+                <div class="team-card-header">
+                    <img src="Russel.jpg" alt="Dr. Russell Gavin" class="team-photo">
+                    <div class="team-info">
+                        <h3>Dr. Russell Gavin</h3>
+                        <p class="title">Chief Operating Officer</p>
+                    </div>
+                </div>
+                <div class="team-bio">
+                    <p>Russ is CEO of the Santa Clara Vanguard, the 7-time DCI World Champion drum corps, where he led the organization's return to competition in 2024 after a strategic restructuring. He also serves as the Dr. Arthur P. Barnes Director of Bands at Stanford University.</p>
+                    <p>Previously, Russ served as Corps Director of the Blue Stars Drum & Bugle Corps from 2012 to 2021. He brings firsthand operational knowledge of running a bingo-funded nonprofit, having overseen Vanguard Bingo&mdash;one of the most successful charitable gaming operations in California and the primary fundraising engine for the Vanguard's world-class programs since 1974.</p>
+                </div>
+                <div class="credentials">
+                    <span class="credential-tag">Ph.D., Florida State</span>
+                    <span class="credential-tag">Stanford University</span>
+                    <span class="credential-tag">Vanguard Bingo</span>
+                </div>
+            </div>
+
+            <!-- Minard Hamilton -->
+            <div class="team-card">
+                <div class="team-card-header">
+                    <img src="Minard.jpg" alt="Minard Hamilton" class="team-photo">
+                    <div class="team-info">
+                        <h3>Minard Hamilton</h3>
+                        <p class="title">Head of Sales</p>
+                    </div>
+                </div>
+                <div class="team-bio">
+                    <p>Minard brings over 30 years of sales leadership across gaming, mobile, and entertainment. As EVP of Sales and Marketing at JAMDAT Mobile, he helped grow the company from a pre-revenue startup to the industry's leading mobile games publisher, culminating in its $680 million acquisition by Electronic Arts in 2006. Advertising Age named him a Top 50 marketing executive in 2005.</p>
+                    <p>His career spans senior roles at Activision (VP International), ESPN.com/Walt Disney Internet Group, and RealD. He later co-founded Six Degrees Games and became a partner at BITKRAFT Esports Ventures.</p>
+                </div>
+                <div class="credentials">
+                    <span class="credential-tag">MBA, UCLA Anderson</span>
+                    <span class="credential-tag">Princeton University</span>
+                    <span class="credential-tag">$680M Exit</span>
+                </div>
+            </div>
+
+            <!-- Andrew Ringlein - Wide Card -->
+            <div class="team-card wide">
+                <div class="team-card-header">
+                    <img src="Andrew.jpg" alt="Andrew Ringlein" class="team-photo">
+                    <div class="team-info">
+                        <h3>Andrew Ringlein</h3>
+                        <p class="title">Chief Product Officer</p>
+                    </div>
+                </div>
+                <div class="team-bio">
+                    <p>Andrew has 14 years of experience in product management within B2B SaaS and enterprise security. At HP Fortify, he served as Global Delivery Manager and later Strategy & Operations Manager, helping scale the Fortify on Demand security platform following HP's acquisition.</p>
+                    <p>Andrew went on to lead product at Opera Event, where he worked alongside Brandon and Eddie building technology for thousands of content creators. A former professional poker player, he brings analytical rigor and deep understanding of gaming operations to Frontier's product strategy.</p>
+                </div>
+                <div class="credentials">
+                    <span class="credential-tag">HP Fortify</span>
+                    <span class="credential-tag">B2B SaaS</span>
+                    <span class="credential-tag">Gaming Operations</span>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- CTA Section -->
+    <section class="team-cta">
+        <p>We've built companies together before. Now we're building the future of bingo operations.</p>
+        <a href="v4-contact.html" class="cta-button">Get in Touch</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="v4-index.html" class="logo">
+            <img src="logo.png" alt="Frontier Gaming Systems" style="height: 40px;">
+        </a>
+        <p>&copy; 2024 Frontier Gaming Systems. Built for charitable bingo.</p>
+    </footer>
+
+</body>
+</html>

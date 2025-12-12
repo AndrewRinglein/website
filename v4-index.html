@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Frontier Gaming Systems | Bingo Management Software</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0f172a;
+            --primary-text: #1e293b;
+            --secondary-text: #64748b;
+            --white: #ffffff;
+            --border: #e2e8f0;
+
+            --green: #10b981;
+            --green-dark: #059669;
+            --green-light: #ecfdf5;
+
+            --blue: #3b82f6;
+            --blue-dark: #2563eb;
+            --blue-light: #eff6ff;
+
+            --amber: #f59e0b;
+            --amber-dark: #d97706;
+            --amber-light: #fffbeb;
+
+            --purple: #8b5cf6;
+            --purple-dark: #7c3aed;
+            --purple-light: #f5f3ff;
+
+            --teal: #14b8a6;
+            --teal-dark: #0d9488;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--primary-text);
+            line-height: 1.6;
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-cta {
+            background: var(--teal);
+            color: var(--white) !important;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--teal-dark) !important;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 40px 100px;
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #1e3a5f 100%);
+            color: var(--white);
+        }
+
+        .hero-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 600;
+            line-height: 1.1;
+            letter-spacing: -0.03em;
+            margin-bottom: 20px;
+            max-width: 700px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 32px;
+            max-width: 550px;
+        }
+
+        .hero .proof {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.1);
+            padding: 14px 24px;
+            border-radius: 8px;
+            margin-bottom: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .hero .proof strong {
+            color: var(--teal);
+            font-size: 1.1rem;
+        }
+
+        /* Pillar Cards in Hero */
+        .pillar-cards {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .pillar-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 28px 24px;
+            text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .pillar-card.green::before { background: var(--green); }
+        .pillar-card.blue::before { background: var(--blue); }
+        .pillar-card.amber::before { background: var(--amber); }
+        .pillar-card.purple::before { background: var(--purple); }
+
+        .pillar-card h3 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .pillar-card.green h3 { color: var(--green-dark); }
+        .pillar-card.blue h3 { color: var(--blue-dark); }
+        .pillar-card.amber h3 { color: var(--amber-dark); }
+        .pillar-card.purple h3 { color: var(--purple-dark); }
+
+        .pillar-card p {
+            font-size: 0.9rem;
+            color: var(--secondary-text);
+            line-height: 1.5;
+        }
+
+        /* Pillar Sections */
+        .pillar-section {
+            padding: 100px 40px;
+        }
+
+        .pillar-section.green { background: var(--green-light); }
+        .pillar-section.blue { background: var(--blue-light); }
+        .pillar-section.amber { background: var(--amber-light); }
+        .pillar-section.purple { background: var(--purple-light); }
+
+        .pillar-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .pillar-section:nth-child(odd) .pillar-container {
+            direction: rtl;
+        }
+
+        .pillar-section:nth-child(odd) .pillar-content,
+        .pillar-section:nth-child(odd) .pillar-visual {
+            direction: ltr;
+        }
+
+        .pillar-content {
+            direction: ltr;
+        }
+
+        .pillar-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .pillar-section.green .pillar-badge { background: var(--green); }
+        .pillar-section.blue .pillar-badge { background: var(--blue); }
+        .pillar-section.amber .pillar-badge { background: var(--amber); }
+        .pillar-section.purple .pillar-badge { background: var(--purple); }
+
+        .pillar-content h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        .pillar-content .lead {
+            font-size: 1.1rem;
+            color: var(--secondary-text);
+            margin-bottom: 36px;
+            line-height: 1.7;
+        }
+
+        .pillar-features {
+            list-style: none;
+        }
+
+        .pillar-features li {
+            padding: 14px 0;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+            font-size: 1rem;
+            color: var(--primary-text);
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .pillar-features li:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .pillar-features .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-top: 8px;
+            flex-shrink: 0;
+        }
+
+        .pillar-section.green .dot { background: var(--green); }
+        .pillar-section.blue .dot { background: var(--blue); }
+        .pillar-section.amber .dot { background: var(--amber); }
+        .pillar-section.purple .dot { background: var(--purple); }
+
+        /* Pillar Visual */
+        .pillar-visual {
+            direction: ltr;
+        }
+
+        .visual-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        }
+
+        .stat-display {
+            text-align: center;
+        }
+
+        .stat-display .number {
+            font-size: 5rem;
+            font-weight: 700;
+            line-height: 1;
+            margin-bottom: 12px;
+            letter-spacing: -0.03em;
+        }
+
+        .pillar-section.green .stat-display .number { color: var(--green); }
+        .pillar-section.blue .stat-display .number { color: var(--blue); }
+        .pillar-section.amber .stat-display .number { color: var(--amber); }
+        .pillar-section.purple .stat-display .number { color: var(--purple); }
+
+        .stat-display .label {
+            font-size: 1rem;
+            color: var(--secondary-text);
+            line-height: 1.5;
+        }
+
+        .stat-divider {
+            height: 1px;
+            background: var(--border);
+            margin: 28px 0;
+        }
+
+        .stat-secondary .number {
+            font-size: 3rem;
+        }
+
+        .visual-quote {
+            font-size: 1.15rem;
+            color: var(--primary-text);
+            line-height: 1.7;
+            font-style: italic;
+            position: relative;
+            padding-left: 24px;
+        }
+
+        .visual-quote::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            border-radius: 2px;
+        }
+
+        .pillar-section.green .visual-quote::before { background: var(--green); }
+        .pillar-section.blue .visual-quote::before { background: var(--blue); }
+        .pillar-section.amber .visual-quote::before { background: var(--amber); }
+        .pillar-section.purple .visual-quote::before { background: var(--purple); }
+
+        /* System Section */
+        .system-section {
+            padding: 100px 40px;
+            background: var(--primary-dark);
+            color: var(--white);
+        }
+
+        .system-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .system-section h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: -0.02em;
+        }
+
+        .system-section .subtitle {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 1.1rem;
+            margin-bottom: 60px;
+        }
+
+        .system-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 32px;
+            margin-bottom: 50px;
+        }
+
+        .system-node {
+            padding: 20px 28px;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .system-node.config {
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+        }
+
+        .system-node.reporting {
+            background: rgba(20, 184, 166, 0.2);
+            border: 1px solid rgba(20, 184, 166, 0.4);
+        }
+
+        .system-channels {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .system-channels span {
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .system-channels span:nth-child(1) {
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #6ee7b7;
+        }
+
+        .system-channels span:nth-child(2) {
+            background: rgba(245, 158, 11, 0.15);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: #fcd34d;
+        }
+
+        .system-channels span:nth-child(3) {
+            background: rgba(236, 72, 153, 0.15);
+            border: 1px solid rgba(236, 72, 153, 0.3);
+            color: #f9a8d4;
+        }
+
+        .system-arrow {
+            color: var(--teal);
+            font-size: 1.8rem;
+        }
+
+        .system-section-link {
+            text-decoration: none;
+            display: block;
+        }
+
+        .system-section-link:hover .system-section {
+            background: #1a2744;
+        }
+
+        .system-section-link:hover .system-link {
+            text-decoration: underline;
+        }
+
+        .system-link {
+            color: var(--teal);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        /* Credibility Section */
+        .credibility-section {
+            padding: 80px 40px;
+            background: #f8fafc;
+        }
+
+        .credibility-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .credibility-text h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .credibility-text p {
+            font-size: 1.05rem;
+            color: var(--secondary-text);
+            margin-bottom: 16px;
+            max-width: 500px;
+            line-height: 1.7;
+        }
+
+        .team-faces {
+            display: flex;
+            gap: -8px;
+            margin: 20px 0;
+        }
+
+        .team-face {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--white);
+            margin-left: -12px;
+        }
+
+        .team-face:first-child {
+            margin-left: 0;
+        }
+
+        .credibility-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .credibility-links a {
+            color: var(--teal-dark);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .credibility-links a:hover {
+            text-decoration: underline;
+        }
+
+        .credibility-orgs {
+            display: flex;
+            gap: 24px;
+        }
+
+        .org-card {
+            background: var(--white);
+            padding: 24px 32px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid var(--border);
+        }
+
+        .org-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 4px;
+        }
+
+        .org-card p {
+            font-size: 0.85rem;
+            color: var(--secondary-text);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 120px 40px;
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .cta-section .subtitle {
+            font-size: 1.15rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 40px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .cta-btn {
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .cta-btn.primary {
+            background: var(--white);
+            color: var(--teal-dark);
+        }
+
+        .cta-btn.primary:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+
+        .cta-btn.secondary {
+            background: transparent;
+            color: var(--white);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .cta-btn.secondary:hover {
+            border-color: rgba(255, 255, 255, 0.8);
+        }
+
+        .cta-phone {
+            font-size: 1rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .cta-phone a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            text-align: center;
+            background: var(--primary-dark);
+        }
+
+        footer p {
+            margin-top: 16px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 1000px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .pillar-cards {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pillar-container {
+                grid-template-columns: 1fr;
+                gap: 50px;
+            }
+
+            .pillar-section:nth-child(odd) .pillar-container {
+                direction: ltr;
+            }
+
+            .system-flow {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .system-arrow {
+                transform: rotate(90deg);
+            }
+
+            .credibility-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .credibility-text p {
+                max-width: none;
+            }
+
+            .credibility-links {
+                justify-content: center;
+            }
+
+            .credibility-orgs {
+                justify-content: center;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .pillar-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                padding: 130px 24px 80px;
+            }
+
+            .pillar-section {
+                padding: 70px 24px;
+            }
+
+            .credibility-orgs {
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .stat-display .number {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="v4-index.html" class="logo">
+                <img src="logo.png" alt="Frontier Gaming Systems">
+            </a>
+            <ul class="nav-links">
+                <li><a href="v4-product.html">Product</a></li>
+                <li><a href="v4-story.html">Our Story</a></li>
+                <li><a href="v4-team.html">Team</a></li>
+                <li><a href="v4-contact.html" class="nav-cta">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-container">
+            <h1>The modern platform for charitable bingo</h1>
+            <p class="subtitle">Take credit cards. Sell online. Know exactly what happened tonight. One unified system.</p>
+            <p class="proof">Vanguard Bingo added <strong>$20M+</strong> in annual revenue with Frontier</p>
+
+            <div class="pillar-cards">
+                <a href="#save-money" class="pillar-card green">
+                    <h3>Save Money</h3>
+                    <p>Replace six systems with one—payments, CRM, email, SMS, and more</p>
+                </a>
+                <a href="#increase-revenue" class="pillar-card blue">
+                    <h3>Increase Revenue</h3>
+                    <p>Evolve packages, improve marketing, know what actually works</p>
+                </a>
+                <a href="#reduce-headaches" class="pillar-card amber">
+                    <h3>Reduce Headaches</h3>
+                    <p>Smooth operations at every juncture—pre-sales to end of night</p>
+                </a>
+                <a href="#reporting" class="pillar-card purple">
+                    <h3>Reporting</h3>
+                    <p>Compliance and analytics that actually make sense</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Save Money -->
+    <section class="pillar-section green" id="save-money">
+        <div class="pillar-container">
+            <div class="pillar-content">
+                <span class="pillar-badge">Save Money</span>
+                <h2>Stop paying for six different systems</h2>
+                <p class="lead">Most halls cobble together separate tools for payments, marketing, communications, and operations—each with its own monthly fee. Frontier replaces them all.</p>
+                <ul class="pillar-features">
+                    <li><span class="dot"></span> Merchant processing built in—competitive rates, no third-party fees</li>
+                    <li><span class="dot"></span> CRM included—customer profiles, segmentation, history</li>
+                    <li><span class="dot"></span> Email campaigns included—no Mailchimp subscription needed</li>
+                    <li><span class="dot"></span> SMS and text alerts included—no Twilio bills</li>
+                    <li><span class="dot"></span> Accounting integrations—stop paying for manual data entry</li>
+                    <li><span class="dot"></span> Operations tools—runner tracking, inventory, reconciliation</li>
+                </ul>
+            </div>
+            <div class="pillar-visual">
+                <div class="visual-card">
+                    <p class="visual-quote">One platform replaces your payment processor, email tool, SMS service, CRM, and operations software. One bill. One login. Everything works together.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Increase Revenue -->
+    <section class="pillar-section blue" id="increase-revenue">
+        <div class="pillar-container">
+            <div class="pillar-content">
+                <span class="pillar-badge">Increase Revenue</span>
+                <h2>Know what works, do more of it</h2>
+                <p class="lead">Most halls guess at what's working. With real data on packages, promotions, and player behavior, you can evolve your offerings and market smarter.</p>
+                <ul class="pillar-features">
+                    <li><span class="dot"></span> Evolving packages—test new offerings, see what sells, iterate fast</li>
+                    <li><span class="dot"></span> Improved marketing—target the right players with the right message</li>
+                    <li><span class="dot"></span> Real insight into what works and what doesn't</li>
+                    <li><span class="dot"></span> Loyalty program that drives repeat visits</li>
+                    <li><span class="dot"></span> Credit cards and e-commerce to capture more spend</li>
+                </ul>
+            </div>
+            <div class="pillar-visual">
+                <div class="visual-card">
+                    <div class="stat-display">
+                        <p class="number">40%</p>
+                        <p class="label">typical increase from credit cards + e-commerce combined</p>
+                    </div>
+                    <div class="stat-divider"></div>
+                    <div class="stat-display stat-secondary">
+                        <p class="number">18%</p>
+                        <p class="label">typical increase from credit cards alone</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reduce Headaches -->
+    <section class="pillar-section amber" id="reduce-headaches">
+        <div class="pillar-container">
+            <div class="pillar-content">
+                <span class="pillar-badge">Reduce Headaches</span>
+                <h2>Smooth operations at every juncture</h2>
+                <p class="lead">From pre-sales to floor operations to end of night—every step of running a session should work smoothly. Frontier connects it all.</p>
+                <ul class="pillar-features">
+                    <li><span class="dot"></span> Pre-sales flow seamlessly to check-in and pickup</li>
+                    <li><span class="dot"></span> Floor runner deployment and tracking in real-time</li>
+                    <li><span class="dot"></span> Counter, floor, and online sales all in sync</li>
+                    <li><span class="dot"></span> End of night reconciliation in minutes, not hours</li>
+                    <li><span class="dot"></span> One source of truth—no more "which number is right?"</li>
+                </ul>
+            </div>
+            <div class="pillar-visual">
+                <div class="visual-card">
+                    <p class="visual-quote">Configure packages, pricing, and products once. E-commerce, POS, and floor operations all use the same configuration. Change it in one place, it changes everywhere.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reporting -->
+    <section class="pillar-section purple" id="reporting">
+        <div class="pillar-container">
+            <div class="pillar-content">
+                <span class="pillar-badge">Reporting</span>
+                <h2>Compliance without scrambling</h2>
+                <p class="lead">Audits shouldn't mean reconstructing what happened from three systems. Analytics shouldn't require a spreadsheet expert. You need reporting that's automatic and accurate.</p>
+                <ul class="pillar-features">
+                    <li><span class="dot"></span> All channels feed unified reporting automatically</li>
+                    <li><span class="dot"></span> Compliance data captured at point of sale</li>
+                    <li><span class="dot"></span> Session attendance, winners, and payout tracking</li>
+                    <li><span class="dot"></span> Complete audit trail for every transaction</li>
+                    <li><span class="dot"></span> Analytics that help you actually run the business</li>
+                </ul>
+            </div>
+            <div class="pillar-visual">
+                <div class="visual-card">
+                    <p class="visual-quote">When everything flows through one system, reporting writes itself. No more end-of-month scrambles. No more hoping the numbers match. They do.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- System Section - Fully Clickable -->
+    <a href="v4-product.html" class="system-section-link">
+        <section class="system-section">
+            <div class="system-container">
+                <h2>One unified platform</h2>
+                <p class="subtitle">Configure once. Sell everywhere. Report automatically.</p>
+
+                <div class="system-flow">
+                    <div class="system-node config">Admin Portal</div>
+                    <span class="system-arrow">→</span>
+                    <div class="system-channels">
+                        <span>E-Commerce</span>
+                        <span>Point of Sale</span>
+                        <span>Floor Operations</span>
+                    </div>
+                    <span class="system-arrow">→</span>
+                    <div class="system-node reporting">Unified Reporting</div>
+                </div>
+
+                <p class="system-link">Explore the full platform →</p>
+            </div>
+        </section>
+    </a>
+
+    <!-- Credibility -->
+    <section class="credibility-section">
+        <div class="credibility-container">
+            <div class="credibility-text">
+                <h3>Built by operators who run bingo</h3>
+                <p>Our COO is CEO of Vanguard Bingo. We built Frontier to run our own hall—now we're making it available to yours.</p>
+                <div class="team-faces">
+                    <img src="BraNDON.jpg" alt="Brandon Byrne" class="team-face">
+                                        <img src="Russel.jpg" alt="Dr. Russell Gavin" class="team-face">
+                    <img src="Minard.jpg" alt="Minard Hamilton" class="team-face">
+                    <img src="Andrew.jpg" alt="Andrew Ringlein" class="team-face">
+                </div>
+                <div class="credibility-links">
+                    <a href="v4-story.html">Read our story →</a>
+                    <a href="v4-team.html">Meet the team →</a>
+                </div>
+            </div>
+            <div class="credibility-orgs">
+                <div class="org-card">
+                    <h4>Santa Clara Vanguard</h4>
+                    <p>7× DCI World Champions</p>
+                </div>
+                <div class="org-card">
+                    <h4>Bluecoats</h4>
+                    <p>2× DCI World Champions</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="cta-container">
+            <h2>Ready to modernize?</h2>
+            <p class="subtitle">Try it free, request a demo, or give us a call.</p>
+            <div class="cta-buttons">
+                <a href="signup.html" class="cta-btn primary">Try It Free</a>
+                <a href="v4-contact.html" class="cta-btn secondary">Request Demo</a>
+            </div>
+            <p class="cta-phone">Or call <a href="tel:+15105855241">(510) 585-5241</a></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="v4-index.html" class="logo">
+            <img src="logo.png" alt="Frontier Gaming Systems" style="height: 50px;">
+        </a>
+        <p>© 2024 Frontier Gaming Systems. Built for charitable bingo.</p>
+    </footer>
+
+</body>
+</html>

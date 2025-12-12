@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Frontier Gaming Systems</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0f172a;
+            --primary-text: #1e293b;
+            --secondary-text: #64748b;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --light-bg: #f8fafc;
+
+            --teal: #14b8a6;
+            --teal-dark: #0d9488;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--primary-text);
+            line-height: 1.6;
+            background: var(--light-bg);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation - Matches v4 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-links a.active {
+            color: var(--teal);
+        }
+
+        .nav-cta {
+            background: var(--teal);
+            color: var(--white) !important;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--teal-dark) !important;
+        }
+
+        /* Main Content */
+        .contact-page {
+            padding: 140px 40px 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .contact-header h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            letter-spacing: -0.03em;
+        }
+
+        .contact-header p {
+            font-size: 1.2rem;
+            color: var(--secondary-text);
+            max-width: 550px;
+            margin: 0 auto;
+        }
+
+        /* Options Grid */
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .option-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .option-card:hover {
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .option-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--teal), var(--teal-dark));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 25px;
+        }
+
+        .option-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 12px;
+        }
+
+        .option-card p {
+            color: var(--secondary-text);
+            margin-bottom: 25px;
+            font-size: 0.95rem;
+        }
+
+        .option-button {
+            display: inline-block;
+            background: var(--teal);
+            color: var(--white);
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.2s;
+            width: 100%;
+        }
+
+        .option-button:hover {
+            background: var(--teal-dark);
+        }
+
+        .option-button.secondary {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--primary-text);
+        }
+
+        .option-button.secondary:hover {
+            border-color: var(--teal);
+            color: var(--teal-dark);
+        }
+
+        /* Phone Section */
+        .phone-section {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 50px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .phone-section h2 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+
+        .phone-section .phone-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--teal-dark);
+            margin-bottom: 10px;
+        }
+
+        .phone-section .phone-number a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .phone-section .phone-number a:hover {
+            text-decoration: underline;
+        }
+
+        .phone-section p {
+            color: var(--secondary-text);
+        }
+
+        /* Contact Form */
+        .contact-form-section {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 50px;
+        }
+
+        .contact-form-section h2 {
+            font-size: 1.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--teal);
+            box-shadow: 0 0 0 3px rgba(20, 184, 166, 0.15);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .submit-button {
+            background: var(--teal);
+            color: var(--white);
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: background 0.2s;
+        }
+
+        .submit-button:hover {
+            background: var(--teal-dark);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            text-align: center;
+            background: var(--primary-dark);
+            margin-top: 60px;
+        }
+
+        footer p {
+            margin-top: 16px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .contact-page {
+                padding: 140px 24px 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="v4-index.html" class="logo">
+                <img src="logo.png" alt="Frontier Gaming Systems">
+            </a>
+            <ul class="nav-links">
+                <li><a href="v4-product.html">Product</a></li>
+                <li><a href="v4-story.html">Our Story</a></li>
+                <li><a href="v4-team.html">Team</a></li>
+                <li><a href="v4-contact.html" class="nav-cta active">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="contact-page">
+
+        <div class="contact-header">
+            <h1>Let's talk about your hall.</h1>
+            <p>We know bingo operations are nuanced. Choose the option that works best for you.</p>
+        </div>
+
+        <!-- Options Grid -->
+        <div class="options-grid">
+
+            <div class="option-card">
+                <div class="option-icon">&#128640;</div>
+                <h3>Try It Free</h3>
+                <p>Set up your own account and explore the platform. No credit card required.</p>
+                <a href="signup.html" class="option-button">Create Account</a>
+            </div>
+
+            <div class="option-card">
+                <div class="option-icon">&#128250;</div>
+                <h3>Request a Demo</h3>
+                <p>See the full platform in action with a personalized walkthrough from our team.</p>
+                <a href="#contact-form" class="option-button">Schedule Demo</a>
+            </div>
+
+            <div class="option-card">
+                <div class="option-icon">&#128172;</div>
+                <h3>Just Chat</h3>
+                <p>Have questions? Want to discuss your specific situation? We're happy to talk.</p>
+                <a href="#contact-form" class="option-button secondary">Get in Touch</a>
+            </div>
+
+        </div>
+
+        <!-- Phone Section -->
+        <div class="phone-section">
+            <h2>Prefer to talk?</h2>
+            <p class="phone-number"><a href="tel:+15105855241">(510) 585-5241</a></p>
+            <p>We're real people who actually run bingo operations. Give us a call.</p>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="contact-form-section" id="contact-form">
+            <h2>Send us a message</h2>
+            <form class="contact-form" action="#" method="POST">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="firstName">First Name</label>
+                        <input type="text" id="firstName" name="firstName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="lastName">Last Name</label>
+                        <input type="text" id="lastName" name="lastName" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="organization">Organization / Hall Name</label>
+                    <input type="text" id="organization" name="organization">
+                </div>
+
+                <div class="form-group">
+                    <label for="interest">What are you interested in?</label>
+                    <select id="interest" name="interest">
+                        <option value="">Select an option...</option>
+                        <option value="demo">Request a demo</option>
+                        <option value="trial">Start a free trial</option>
+                        <option value="pricing">Pricing information</option>
+                        <option value="general">General questions</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Tell us about your hall, your current challenges, or any questions you have..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">Send Message</button>
+            </form>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <a href="v4-index.html" class="logo">
+            <img src="logo.png" alt="Frontier Gaming Systems" style="height: 50px;">
+        </a>
+        <p>&copy; 2024 Frontier Gaming Systems. Built for charitable bingo.</p>
+    </footer>
+
+</body>
+</html>

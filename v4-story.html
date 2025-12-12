@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story | Frontier Gaming Systems</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0f172a;
+            --primary-text: #1e293b;
+            --secondary-text: #64748b;
+            --white: #ffffff;
+            --border: #e2e8f0;
+            --light-bg: #f8fafc;
+
+            --teal: #14b8a6;
+            --teal-dark: #0d9488;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--primary-text);
+            line-height: 1.7;
+            background: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Navigation - Matches v4 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 16px 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            text-decoration: none;
+        }
+
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--secondary-text);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-dark);
+        }
+
+        .nav-links a.active {
+            color: var(--teal);
+        }
+
+        .nav-cta {
+            background: var(--teal);
+            color: var(--white) !important;
+            padding: 10px 20px;
+            border-radius: 6px;
+            transition: background 0.2s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--teal-dark) !important;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 140px 40px 60px;
+            text-align: center;
+            background: var(--light-bg);
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            letter-spacing: -0.03em;
+        }
+
+        .page-header .subtitle {
+            font-size: 1.2rem;
+            color: var(--secondary-text);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Story Content */
+        .story-content {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 80px 40px;
+        }
+
+        .story-section {
+            margin-bottom: 60px;
+        }
+
+        .story-section h2 {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--teal);
+            display: inline-block;
+        }
+
+        .story-section p {
+            font-size: 1.1rem;
+            color: var(--primary-text);
+            margin-bottom: 20px;
+        }
+
+        .story-section .lead {
+            font-size: 1.25rem;
+            color: var(--primary-dark);
+            font-weight: 500;
+        }
+
+        .story-section ul {
+            margin: 25px 0;
+            padding-left: 0;
+            list-style: none;
+        }
+
+        .story-section li {
+            font-size: 1.05rem;
+            color: var(--secondary-text);
+            padding: 10px 0 10px 30px;
+            position: relative;
+        }
+
+        .story-section li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background: var(--teal);
+            border-radius: 50%;
+        }
+
+        /* Highlight Box */
+        .highlight-box {
+            background: var(--light-bg);
+            border-left: 4px solid var(--teal);
+            padding: 30px;
+            margin: 40px 0;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .highlight-box p {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            font-weight: 500;
+            margin: 0;
+        }
+
+        /* Stats Row */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 50px 0;
+            padding: 40px;
+            background: var(--primary-dark);
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .stat-item {
+            color: white;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--teal);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* CTA Section */
+        .story-cta {
+            padding: 100px 40px;
+            text-align: center;
+            background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+            color: var(--white);
+        }
+
+        .story-cta h2 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .story-cta p {
+            font-size: 1.1rem;
+            color: rgba(255, 255, 255, 0.85);
+            margin-bottom: 32px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--white);
+            color: var(--teal-dark);
+            padding: 16px 32px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s;
+        }
+
+        .cta-button:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            padding: 40px;
+            text-align: center;
+            background: var(--primary-dark);
+        }
+
+        footer p {
+            margin-top: 16px;
+            font-size: 0.85rem;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .stats-row {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .story-content {
+                padding: 60px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="v4-index.html" class="logo">
+                <img src="logo.png" alt="Frontier Gaming Systems">
+            </a>
+            <ul class="nav-links">
+                <li><a href="v4-product.html">Product</a></li>
+                <li><a href="v4-story.html" class="active">Our Story</a></li>
+                <li><a href="v4-team.html">Team</a></li>
+                <li><a href="v4-contact.html" class="nav-cta">Contact Us</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <header class="page-header">
+        <h1>Our Story</h1>
+        <p class="subtitle">We built this software to run our own bingo hall. Now we're making it available to yours.</p>
+    </header>
+
+    <!-- Story Content -->
+    <main class="story-content">
+
+        <section class="story-section">
+            <p class="lead">Vanguard Bingo has been the primary fundraiser for the Santa Clara Vanguard since 1974.</p>
+            <p>Seven world championships. Fifty years of operations. Thousands of sessions. Millions raised for one of the most decorated drum corps in history.</p>
+            <p>We know bingo.</p>
+        </section>
+
+        <section class="story-section">
+            <h2>The Problem</h2>
+            <p>When we tried to modernize, we hit a wall.</p>
+            <p>We wanted to take credit cards&mdash;but the solutions weren't built for session-based operations.</p>
+            <p>We wanted to sell online&mdash;but nothing integrated with our floor sales.</p>
+            <p>We wanted reporting that made sense&mdash;but we were stuck reconciling three different systems every night, hoping the numbers would match.</p>
+            <p>Every software we looked at was built for someone else's business. Retail POS systems that didn't understand packages. E-commerce platforms that couldn't handle session reservations. Reporting tools that required hours of manual data entry.</p>
+            <p>None of them understood:</p>
+            <ul>
+                <li>Why session-based operations matter</li>
+                <li>How floor runner sales actually work</li>
+                <li>What bingo inventory management requires</li>
+                <li>Why compliance reporting can't be an afterthought</li>
+            </ul>
+        </section>
+
+        <section class="story-section">
+            <h2>The Decision</h2>
+            <p>We stopped looking for software that fit.</p>
+            <p>We decided to build what we actually needed.</p>
+            <p>We brought together Silicon Valley engineering talent&mdash;decades of experience at Cisco, PayPal, Barracuda, building systems that scale&mdash;with bingo operations expertise. People who've run sessions, managed runners, sweated the reconciliation, dealt with compliance.</p>
+            <p>The goal wasn't to build software to sell. It was to build software that actually worked for how bingo operations run.</p>
+        </section>
+
+        <section class="story-section">
+            <h2>The Result</h2>
+            <div class="stats-row">
+                <div class="stat-item">
+                    <div class="stat-number">$20M+</div>
+                    <div class="stat-label">additional annual revenue</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">40%</div>
+                    <div class="stat-label">increase from credit cards + e-commerce</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">18%</div>
+                    <div class="stat-label">increase from credit cards alone</div>
+                </div>
+            </div>
+            <p>That's not a projection. That's what happened at Vanguard Bingo when we unified our systems, took credit cards properly, launched e-commerce for pre-sales, and got reporting that actually told us what was going on.</p>
+            <ul>
+                <li>End of night reconciliation: hours to minutes</li>
+                <li>Compliance reporting that writes itself</li>
+                <li>Finally knowing exactly what happened every session</li>
+            </ul>
+        </section>
+
+        <section class="story-section">
+            <h2>The Mission</h2>
+            <p>Now we're making it available to other halls.</p>
+            <p>Not because we pivoted into software. Not because we think we can "disrupt" an industry we read about in a market report.</p>
+            <p>Because we're operators. We know what it's like to run bingo. And we want to see this industry thrive.</p>
+
+            <div class="highlight-box">
+                <p>If you're running a hall and you're tired of fighting your systems instead of running your business&mdash;we should talk.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- CTA -->
+    <section class="story-cta">
+        <h2>Ready to modernize your hall?</h2>
+        <p>Set up your own account, request a demo, or just give us a call.</p>
+        <a href="v4-contact.html" class="cta-button">Get Started</a>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <a href="v4-index.html" class="logo">
+            <img src="logo.png" alt="Frontier Gaming Systems" style="height: 40px;">
+        </a>
+        <p>&copy; 2024 Frontier Gaming Systems. Built for charitable bingo.</p>
+    </footer>
+
+</body>
+</html>
